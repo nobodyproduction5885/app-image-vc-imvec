@@ -1,0 +1,75 @@
+.desktop-shell {
+  min-height: 100vh;
+}
+.desktop-header,
+.desktop-recovery {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #334155;
+  background: #101827;
+}
+.desktop-heading,
+.desktop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.desktop-heading {
+  margin-bottom: 0.8rem;
+}
+.desktop-heading strong {
+  font-size: 1.3rem;
+  margin-right: 0.5rem;
+}
+.desktop-project-name {
+  overflow-wrap: anywhere;
+  color: #cbd5e1;
+}
+.desktop-hint {
+  color: #aebcd1;
+  font-size: 0.85rem;
+}
+.desktop-shell:not(.desktop-shell--advanced) .workspace > .topbar {
+  display: none;
+}
+.desktop-warning {
+  border: 1px solid #e8aa50;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+.desktop-error {
+  color: #ffb4a9;
+}
+.desktop-recovery li {
+  margin-block: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.desktop-recovery li .button {
+  margin-left: 0.5rem;
+}
+.desktop-decision {
+  color: #edf2f7;
+  background: #101827;
+  border: 1px solid #64748b;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+.desktop-decision::backdrop {
+  background: rgb(2 6 23 / 80%);
+}
+.desktop-decision p {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.desktop-decision .desktop-actions {
+  justify-content: flex-end;
+}
+@media (max-width: 600px) {
+  .desktop-header,
+  .desktop-recovery {
+    padding: 1rem;
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@imagevc/editor-ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/globals.css",
+    "./merge.css": "./src/merge.css",
+    "./imagevc-bundle": "./src/imagevc-bundle.ts",
+    "./verified-project-file": "./src/verified-project-file.ts",
+    "./project-file": "./src/project-file.ts",
+    "./legacy-project-migration": "./src/legacy-project-migration.ts",
+    "./source-integrity": "./src/source-integrity.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --ext .ts,.tsx",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@imagevc/engine": "workspace:*",
+    "@imagevc/shared": "workspace:*",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/react": "^18.3.26",
+    "@types/react-dom": "^18.3.7",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.6"
+  }
+}

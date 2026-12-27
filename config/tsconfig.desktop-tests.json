@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "types": ["node"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "baseUrl": "..",
+    "paths": {
+      "@tauri-apps/api/*": ["src/services/desktop/node_modules/@tauri-apps/api/*"],
+      "@imagevc/project-persistence": ["src/packages/project-persistence/src/index.ts"]
+    }
+  },
+  "include": [
+    "../tests/desktop-host/**/*.ts",
+    "playwright.desktop.config.ts",
+    "../tests/e2e/**/*.ts"
+  ]
+}

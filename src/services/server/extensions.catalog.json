@@ -1,0 +1,23 @@
+[
+  {
+    "id": "reference-audit",
+    "description": "Records plan, tile, and assembled-render activity for metrics and health diagnostics.",
+    "tags": ["observability", "metrics", "audit"],
+    "maturity": "stable",
+    "defaultEnabled": true
+  },
+  {
+    "id": "latency-probe",
+    "description": "Records tile and assembly latency histograms and reports stale extension activity.",
+    "tags": ["observability", "latency", "health"],
+    "maturity": "preview",
+    "defaultEnabled": true
+  },
+  {
+    "id": "heartbeat-beacon",
+    "description": "Subscribes to heartbeat snapshots and logs degraded server health for operators.",
+    "tags": ["observability", "heartbeat", "health"],
+    "maturity": "preview",
+    "defaultEnabled": true
+  }
+]

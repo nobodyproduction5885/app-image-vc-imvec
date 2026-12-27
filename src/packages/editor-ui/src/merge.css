@@ -1,0 +1,134 @@
+.merge-card {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.52);
+}
+
+.merge-card__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.merge-card__heading div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.merge-card__heading span,
+.merge-parent {
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+.merge-card__heading strong {
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.merge-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.55rem;
+}
+
+.merge-picker select {
+  min-width: 0;
+}
+
+.merge-preview {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.merge-preview > p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+.merge-preview code,
+.merge-parent {
+  overflow-wrap: anywhere;
+}
+
+.merge-differences {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.merge-difference {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.65rem;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 0.7rem;
+  background: rgba(14, 116, 144, 0.09);
+}
+
+.merge-difference--conflict {
+  border-color: rgba(251, 146, 60, 0.44);
+  background: rgba(154, 52, 18, 0.12);
+}
+
+.merge-difference > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.merge-difference strong {
+  color: #e2e8f0;
+  font-size: 0.78rem;
+}
+
+.merge-difference span,
+.merge-difference p {
+  color: #94a3b8;
+  font-size: 0.68rem;
+}
+
+.merge-difference p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.merge-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.15rem 0.42rem;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+  color: #7dd3fc;
+  background: rgba(14, 116, 144, 0.16);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.revision__title {
+  flex-wrap: wrap;
+}
+
+.merge-parent {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 720px) {
+  .merge-picker {
+    grid-template-columns: 1fr;
+  }
+}

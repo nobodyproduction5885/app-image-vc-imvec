@@ -1,0 +1,13 @@
+node_modules
+pnpm-lock.yaml
+*.lock
+coverage
+.dist
+.turbo
+.next
+dist
+build
+package-lock.json
+yarn.lock
+out
+Dockerfile*

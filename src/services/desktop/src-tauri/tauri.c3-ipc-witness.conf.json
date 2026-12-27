@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ImageVC C3 Witness",
+  "identifier": "com.nobodyworld.imagevc.c3witness",
+  "build": {
+    "beforeBuildCommand": "corepack pnpm build:web:c3",
+    "frontendDist": "../dist/c3-ipc-witness"
+  },
+  "bundle": {
+    "active": false
+  }
+}

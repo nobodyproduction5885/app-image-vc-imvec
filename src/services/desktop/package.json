@@ -1,0 +1,35 @@
+{
+  "name": "@imagevc/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:web": "vite --host 127.0.0.1 --port 1420 --strictPort",
+    "build": "corepack pnpm build:web",
+    "build:web": "tsc -p tsconfig.json --noEmit && vite build",
+    "build:web:c3": "tsc -p tsconfig.json --noEmit && vite build --mode c3-ipc-witness --outDir dist/c3-ipc-witness",
+    "build:native": "tauri build --bundles nsis",
+    "lint": "eslint src vite.config.ts --ext .ts,.tsx",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@imagevc/project-persistence": "workspace:*",
+    "@tauri-apps/api": "2.11.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@imagevc/editor-ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.11.4",
+    "@types/node": "^22.19.0",
+    "@types/react": "^18.3.26",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "6.1.1",
+    "typescript": "^5.9.3",
+    "vite": "8.2.2",
+    "vitest": "^3.2.6"
+  }
+}

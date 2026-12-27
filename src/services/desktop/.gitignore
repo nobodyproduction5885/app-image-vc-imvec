@@ -1,0 +1,24 @@
+# Keep application source, configuration, capabilities, and lockfiles tracked despite broad root patterns.
+!package.json
+!tsconfig.json
+!vite.config.ts
+!index.html
+!README.md
+!src/
+!src/**
+!src-tauri/
+!src-tauri/**
+
+# Generated JavaScript and Rust state.
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# This is an application crate; commit its reproducible Cargo resolution.
+!src-tauri/Cargo.lock
+
+# Required Tauri JSON configuration remains source-controlled.
+!src-tauri/tauri.conf.json
+!src-tauri/capabilities/
+!src-tauri/capabilities/**

@@ -1,0 +1,11 @@
+node_modules
+coverage
+*.config.js
+*.config.cjs
+*.config.mjs
+pnpm-lock.yaml
+dist
+build
+.turbo
+.next
+out

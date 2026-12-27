@@ -1,0 +1,53 @@
+services:
+  minio:
+    image: minio/minio
+    command: server /data --address :9000 --console-address :9001
+    environment:
+      MINIO_ACCESS_KEY: dev
+      MINIO_SECRET_KEY: devdevdev
+    ports: ['9000:9000', '9001:9001']
+  redis:
+    image: redis:7-alpine
+    ports: ['6379:6379']
+  server:
+    build:
+      context: ..
+      dockerfile: docker/server.Dockerfile
+    env_file: ../.env.example
+    environment:
+      IMAGEVC_API_KEYS: dev-secret
+      IMAGEVC_API_KEY_HEADER: x-api-key
+      OTEL_SERVICE_NAME: imagevc-server
+      # Configure OTEL_EXPORTER_OTLP_ENDPOINT when an OTLP collector is available (e.g., http://otel-collector:4318/v1/traces)
+    depends_on: [minio, redis]
+    ports: ['8787:8787']
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "const http=require('http');http.get('http://127.0.0.1:8787/readyz',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1));",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+  ui:
+    build:
+      context: ..
+      dockerfile: docker/ui.Dockerfile
+    environment:
+      RENDER_API_KEY_HEADER: x-api-key
+      NEXT_PUBLIC_API_KEY_HEADER: x-api-key
+    ports: ['3000:3000']
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "const http=require('http');http.get('http://127.0.0.1:3000',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1));",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 10
