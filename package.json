@@ -56,7 +56,7 @@
     "playwright": "^1.48.2",
     "prettier": "^3.4.1",
     "secretlint": "^11.2.5",
-    "turbo": "^2.1.3",
+    "turbo": "2.11.17",
     "typescript": "^5.6.3",
     "vitest": "4.1.12"
   },
@@ -71,11 +71,11 @@
       "js-yaml@4": "4.3.2",
       "lodash@4": "4.18.1",
       "minimatch@3": "3.1.4",
-      "minimatch@9": "9.0.9",
-      "next@15.5.28>postcss": "8.5.23",
-      "next@15.5.28>sharp": "0.35.5",
+      "minimatch@9": "11.0.28",
+      "next@15.5.29>postcss": "8.5.23",
+      "next@15.5.29>sharp": "0.35.5",
       "picomatch@2": "2.3.2",
-      "test-exclude@7.0.1>glob": "10.5.0",
+      "test-exclude@7.0.1>glob": "13.0.7",
       "vite@6.4.6>rollup": "4.59.0",
       "baseline-browser-mapping@2": "2.11.46",
       "browserslist@4": "4.30.0",
@@ -84,7 +84,10 @@
       "semver@6": "6.3.2",
       "semver@7": "7.8.6",
       "source-map-js@1": "1.3.0",
-      "yaml@2": "2.9.1"
+      "yaml@2": "2.9.1",
+      "@humanfs/node@0": "0.16.8",
+      "ajv@6": "6.14.0",
+      "ajv@8": "8.20.0"
     }
   }
 }
