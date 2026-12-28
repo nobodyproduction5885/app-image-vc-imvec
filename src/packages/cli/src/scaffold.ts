@@ -49,7 +49,7 @@ export const create${pascal}Service = () => {
 
 if (require.main === module) {
   const service = create${pascal}Service();
-  service.listen({ port: Number(process.env.PORT ?? 3000), host: '0.0.0.0' }).catch((err) => {
+  service.listen({ port: Number(process.env.PORT ?? 3000), host: '127.0.0.1' }).catch((err) => {
     service.log.error(err, '${pascal} service failed to start');
     process.exit(1);
   });

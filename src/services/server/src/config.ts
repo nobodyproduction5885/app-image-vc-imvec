@@ -58,9 +58,9 @@ const parseBoolean = (value: string | undefined, defaultValue: boolean): boolean
 };
 
 const parseHost = (value: string | undefined): string => {
-  if (!value) return '0.0.0.0';
+  if (!value) return '127.0.0.1';
   const trimmed = value.trim();
-  if (!trimmed) return '0.0.0.0';
+  if (!trimmed) return '127.0.0.1';
   return trimmed;
 };
 
