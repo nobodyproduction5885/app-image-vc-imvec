@@ -1,25 +1,40 @@
 # ImageVC
 
-Manage image versions and compare edits without duplicating an entire workspace.
+**Application** · Source under review
 
-## Source overview
+Compare image edits and track versions across a workspace.
 
-The workspace includes `src/`, `tests/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `package.json` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`src/services/server/src/config.ts`](src/services/server/src/config.ts).
 
-## Local data
+Compare two copies of a small image and restore the first version. Check storage use separately. Set `IMAGEVC_HOST` explicitly when sharing the server is intentional. The Turbo wrapper requires separate validation.
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
+Keep the image service on loopback during evaluation. Use copies of images and verify recovery before depending on version history.
 
-## Source checks
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-- Use the pinned pnpm version with a frozen lockfile and pnpm -r run build. The Turbo wrapper was not verified.
-- Check Rust with cargo check --locked --manifest-path src/services/desktop/src-tauri/Cargo.toml after preparing any desktop resources. This does not produce an installer.
+## Quickstart
+
+Use Node 24.18 or a compatible later 24.x release and `pnpm@10.18.1`. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm -r run build
+```
+
+The browser UI, server and desktop packages use different commands. Prefer the recursive workspace build for this edition.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
+
+## Contributing
+
+Follow the [contribution guide](CONTRIBUTING.md). Check all directory guides with `node scripts/check-readmes.mjs`.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
